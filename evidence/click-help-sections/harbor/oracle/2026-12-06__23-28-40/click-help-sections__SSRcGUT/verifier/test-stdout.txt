@@ -2,6 +2,6 @@
 ........................................................................ [ 99%]
 ..................                                                       [100%]
 ----------------- generated xml file: /logs/verifier/junit.xml -----------------
-2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 14.21s
+2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 19.16s
 reward=1.0 f2p=7/7 p2p_broken=0
 1.0

@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ---------------------------------------- 0:00:57 0:00:00
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:53 0:00:00
 adhoc • nop
 ┌────────┬────────────┬───────┐
 │ Trials │ Exceptions │  Mean │
@@ -13,16 +13,15 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 57s
+Total runtime: 54s
 Results written to 
 C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-help-sections\harbo
-r\nop\2026-12-06__22-49-21\result.json
+r\nop\2026-12-06__23-27-13\result.json
 Inspect results by running `harbor view 
 C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-help-sections\harbo
 r\nop`
 Share results by running `harbor upload 
 C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-help-sections\harbo
-r\nop\2026-12-06__22-49-21`
+r\nop\2026-12-06__23-27-13`
 
 
-fatal: bad revision 'HEAD'

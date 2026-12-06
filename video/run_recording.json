@@ -1,0 +1,106 @@
+{
+ "command": "-m factory all --only click-help-sections",
+ "recorded_at": "2026-12-06 23:30:10 India Standard Time",
+ "events": [
+  [
+   0.0,
+   "$ python -m factory all --only click-help-sections"
+  ],
+  [
+   1.41,
+   "[factory 23:24:59] repository pallets/click at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (C:\\Users\\amaan\\Desktop\\innodata-task-factory\\work\\click)"
+  ],
+  [
+   3.52,
+   "[factory 23:25:01] click-help-sections: container check (base, oracle, 3 mutants)"
+  ],
+  [
+   120.55,
+   "[factory 23:26:58] click-help-sections: ACCEPTED f2p=7 p2p=2434 mutation=3/3 "
+  ],
+  [
+   121.19,
+   "[factory 23:26:59] harbor nop: click-help-sections"
+  ],
+  [
+   215.34,
+   "[factory 23:28:33]   reward=0.0 expected=0.0 ok=True (88.7s)"
+  ],
+  [
+   215.58,
+   "[factory 23:28:33] harbor oracle: click-help-sections"
+  ],
+  [
+   312.0,
+   "[factory 23:30:10]   reward=1.0 expected=1.0 ok=True (96.2s)"
+  ],
+  [
+   312.38,
+   "# Validation report"
+  ],
+  [
+   312.38,
+   ""
+  ],
+  [
+   312.38,
+   "Repository `pallets/click` at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (8.5.1)."
+  ],
+  [
+   312.38,
+   ""
+  ],
+  [
+   312.38,
+   "| task | axis | factory gate | fail_to_pass | pass_to_pass | mutation score | harbor nop | harbor oracle |"
+  ],
+  [
+   312.38,
+   "|---|---|---|---|---|---|---|---|"
+  ],
+  [
+   312.38,
+   "| `click-choice-suggestions` | error-behaviour | accepted | 9 | 2434 | 9/10 (0.9) | 0.0 PASS (expected 0.0) | 1.0 PASS (expected 1.0) |"
+  ],
+  [
+   312.38,
+   "| `click-command-aliases` | command-dispatch | accepted | 11 | 2434 | 15/16 (0.938) | 0.0 PASS (expected 0.0) | 1.0 PASS (expected 1.0) |"
+  ],
+  [
+   312.38,
+   "| `click-duration-type` | new-type | accepted | 29 | 2434 | 15/16 (0.938) | 0.0 PASS (expected 0.0) | 1.0 PASS (expected 1.0) |"
+  ],
+  [
+   312.38,
+   "| `click-help-sections` | help-rendering | accepted | 7 | 2434 | 3/3 (1.0) | 0.0 PASS (expected 0.0) | 1.0 PASS (expected 1.0) |"
+  ],
+  [
+   312.38,
+   "| `click-option-conflicts` | param-interaction | accepted | 12 | 2434 | 9/9 (1.0) | 0.0 PASS (expected 0.0) | 1.0 PASS (expected 1.0) |"
+  ],
+  [
+   312.38,
+   ""
+  ],
+  [
+   312.38,
+   "## Variation guard"
+  ],
+  [
+   312.38,
+   ""
+  ],
+  [
+   312.38,
+   "Max summary similarity between any two tasks: 0.043 (limit 0.35). Violations: none."
+  ],
+  [
+   312.38,
+   ""
+  ],
+  [
+   312.54,
+   "[exit code 0]"
+  ]
+ ]
+}

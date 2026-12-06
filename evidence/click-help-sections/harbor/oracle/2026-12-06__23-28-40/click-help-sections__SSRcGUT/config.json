@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections"
+    },
+    "trial_name": "click-help-sections__SSRcGUT",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle\\2026-12-06__23-28-40",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a8b42397-04a8-4254-a770-db45b29ae6d3"
+}

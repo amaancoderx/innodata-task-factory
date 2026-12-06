@@ -34,4 +34,4 @@
 ........................................................................ [ 99%]
 ..................                                                       [100%]
 ------------------ generated xml file: /stage/out/oracle.xml -------------------
-2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.91s
+2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 50.04s

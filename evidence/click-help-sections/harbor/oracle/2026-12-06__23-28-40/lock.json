@@ -1,6 +1,6 @@
 {
     "schema_version": 3,
-    "created_at": "2026-12-06T17:20:42.296597Z",
+    "created_at": "2026-12-06T17:58:42.497932Z",
     "harbor": {
         "version": "0.25.0",
         "is_editable": false
@@ -9,16 +9,16 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "ApiUsageLimitError",
-            "AgentSafetyRefusalError",
-            "UnsupportedModelParametersError",
-            "AgentTimeoutError",
             "AgentAuthenticationError",
-            "ModelNotFoundError",
+            "UnsupportedModelParametersError",
             "RewardFileNotFoundError",
+            "AgentSafetyRefusalError",
+            "VerifierOutputParseError",
             "VerifierTimeoutError",
+            "ApiUsageLimitError",
             "RewardFileEmptyError",
-            "VerifierOutputParseError"
+            "ModelNotFoundError",
+            "AgentTimeoutError"
         ],
         "wait_multiplier": 1.0,
         "min_wait_sec": 1.0,

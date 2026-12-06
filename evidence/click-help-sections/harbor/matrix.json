@@ -6,7 +6,7 @@
     "reward": 0.0,
     "expected": 0.0,
     "ok": true,
-    "seconds": 78.4
+    "seconds": 88.7
   },
   {
     "agent": "oracle",
@@ -15,6 +15,6 @@
     "reward": 1.0,
     "expected": 1.0,
     "ok": true,
-    "seconds": 67.9
+    "seconds": 96.2
   }
 ]

@@ -1,8 +1,8 @@
 {
-    "id": "a665adb2-1868-4639-b89c-ac4e84510317",
+    "id": "775bedb2-e919-40ed-bb93-62d2fd10329f",
     "task_name": "click-help-sections",
-    "trial_name": "click-help-sections__ktEpP8C",
-    "trial_uri": "file:///C:/Users/amaan/Desktop/innodata-task-factory/evidence/click-help-sections/harbor/oracle/2026-12-06__22-50-41/click-help-sections__ktEpP8C",
+    "trial_name": "click-help-sections__SSRcGUT",
+    "trial_uri": "file:///C:/Users/amaan/Desktop/innodata-task-factory/evidence/click-help-sections/harbor/oracle/2026-12-06__23-28-40/click-help-sections__SSRcGUT",
     "task_id": {
         "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections"
     },
@@ -19,8 +19,8 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "click-help-sections__ktEpP8C",
-        "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle\\2026-12-06__22-50-41",
+        "trial_name": "click-help-sections__SSRcGUT",
+        "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle\\2026-12-06__23-28-40",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
@@ -74,7 +74,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "b916069e-7683-4d3f-9d02-5e7572608530",
+        "job_id": "a8b42397-04a8-4254-a770-db45b29ae6d3",
         "source_trial": null
     },
     "agent_info": {
@@ -98,23 +98,23 @@
     },
     "verifier_environment_mode": "shared",
     "exception_info": null,
-    "started_at": "2026-12-06T17:20:42.682463Z",
-    "finished_at": "2026-12-06T17:21:28.885053Z",
+    "started_at": "2026-12-06T17:58:43.048107Z",
+    "finished_at": "2026-12-06T17:59:39.398005Z",
     "environment_setup": {
-        "started_at": "2026-12-06T17:20:43.132412Z",
-        "finished_at": "2026-12-06T17:20:54.135375Z"
+        "started_at": "2026-12-06T17:58:43.913958Z",
+        "finished_at": "2026-12-06T17:58:53.865870Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-06T17:20:54.135887Z",
-        "finished_at": "2026-12-06T17:20:54.135887Z"
+        "started_at": "2026-12-06T17:58:53.865870Z",
+        "finished_at": "2026-12-06T17:58:53.865870Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-06T17:20:54.137904Z",
-        "finished_at": "2026-12-06T17:20:56.514557Z"
+        "started_at": "2026-12-06T17:58:53.866867Z",
+        "finished_at": "2026-12-06T17:58:56.132954Z"
     },
     "verifier": {
-        "started_at": "2026-12-06T17:20:58.029533Z",
-        "finished_at": "2026-12-06T17:21:17.943256Z"
+        "started_at": "2026-12-06T17:58:58.628057Z",
+        "finished_at": "2026-12-06T17:59:27.248670Z"
     },
     "step_results": null
 }

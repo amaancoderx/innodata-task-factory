@@ -20,7 +20,7 @@
     "after": "if not (rv is None or isinstance(param, Argument)):",
     "killed": true,
     "pytest": [
-      "1 failed in 0.08s"
+      "1 failed in 0.06s"
     ]
   },
   {
@@ -32,7 +32,7 @@
     "after": "if not (group is None):",
     "killed": true,
     "pytest": [
-      "1 failed in 0.06s"
+      "1 failed in 0.09s"
     ]
   }
 ]

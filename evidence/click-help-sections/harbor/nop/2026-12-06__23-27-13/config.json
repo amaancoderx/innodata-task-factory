@@ -1,10 +1,15 @@
 {
-    "job_name": "2026-12-06__22-50-41",
-    "jobs_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle",
+    "job_name": "2026-12-06__23-27-13",
+    "jobs_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\nop",
     "environment": {
         "type": "docker",
         "delete": false
     },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
     "tasks": [
         {
             "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections"
