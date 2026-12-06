@@ -22,14 +22,16 @@ uis = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 24)
 INTRO = 10.5  # seconds of narration at the start, played over the first lines
 
 # Map real time -> video time. Gaps over 2 s become short, sped-up stretches.
-timeline, vt, prev = [], INTRO * 0.5, 0.0
+INTRO = 10.2 / 1.12
+raw, vt, prev = [], 0.4, 0.0
 for t, line in events:
     gap = t - prev
-    step = gap if gap <= 2 else max(1.6, min(4.0, gap / 25))
-    vt += step
-    timeline.append((vt, t, line, gap > 2, gap))
+    vt += min(gap, 0.12) if gap <= 2 else 1.0
+    raw.append((vt, t, line, gap > 2, gap))
     prev = t
-total = timeline[-1][0] + 4.0
+scale = (INTRO - 0.4) / raw[-1][0]
+timeline = [(v * scale, t, l, sp, g) for v, t, l, sp, g in raw]
+total = timeline[-1][0] + 2.0
 
 
 def colour(line):
@@ -50,7 +52,7 @@ def wrap(line):
 
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(V / "audio" / "live.mp3"),
-                         "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
+                         "-filter_complex", "[1:a]atempo=1.12,apad[a]", "-map", "0:v", "-map", "[a]", "-t", f"{total:.2f}",
                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                          "-c:a", "aac", "-b:a", "160k", "-ar", "44100", str(V / "frames" / "live.mp4")],
                         stdin=subprocess.PIPE)

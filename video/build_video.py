@@ -75,7 +75,7 @@ scenes.append(page(f"""
 <p class=lead>A repository at a fixed commit in.<br>Harbor-valid feature-development tasks out.</p>
 <p class=lead style="margin-top:70px;font-size:28px;color:#93c5fd">Team Code Rebels<br>
 <span style="color:#cbd5e1">Mohammed Amaan Khan · Nadeem Ahmad · Priyanshu Singh · Arslan Alam</span></p>
-<p class=lead style="font-size:26px;color:#64748b;font-family:Consolas">github.com/amaancoderx/innodata-task-factory</p>
+<p class=lead style="font-size:26px;color:#64748b;font-family:Consolas">github.com/amaancoderx/innodata-task-factory · amaankhan.xyz</p>
 """, 1, "intro"))
 
 # 2 problem
@@ -172,18 +172,19 @@ for n, s in enumerate(scenes, 1):
                     f"--screenshot={png}", hp.as_uri()], check=True, capture_output=True)
     aud = V / "audio" / f"s{n}.mp3"
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(aud)],
-                               capture_output=True, text=True).stdout) + 0.8
+                               capture_output=True, text=True).stdout) / 1.12 + 0.35
     clip = V / "frames" / f"s{n}.mp4"
     # gentle slow zoom so scenes feel alive; short fades between scenes
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(png), "-i", str(aud),
                     "-filter_complex",
                     f"[0:v]scale=2112:1188,zoompan=z='min(1+0.0004*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(dur*30)}:s=1920x1080:fps=30,"
-                    f"fade=t=in:st=0:d=0.4,fade=t=out:st={dur-0.4:.2f}:d=0.4,format=yuv420p[v];[1:a]apad=pad_dur=0.8[a]",
+                    f"fade=t=in:st=0:d=0.25,fade=t=out:st={dur-0.25:.2f}:d=0.25,format=yuv420p[v];[1:a]atempo=1.12,apad=pad_dur=0.4[a]",
                     "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", str(clip)], check=True)
     parts.append(clip)
     print("scene", n, round(dur, 1), "s")
 
+import sys; sys.exit(0)
 lst = V / "frames" / "list.txt"
 lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts))
 out = V / "CodeRebels_TaskFactory_Demo.mp4"

@@ -14,10 +14,10 @@ def slides(g):
     <tr><td>Team name</td><td>Code Rebels</td></tr>
     <tr><td>Problem statement</td><td>Track 1: Coding Task Factory. Build one reusable strategy that turns a supplied
       repository into realistic, testable feature-development tasks for evaluating AI coding systems.</td></tr>
-    <tr><td>Team leader</td><td>Mohammed Amaan Khan</td></tr>
+    <tr><td>Team leader</td><td>Mohammed Amaan Khan · <a href="https://amaankhan.xyz/">amaankhan.xyz</a></td></tr>
     <tr><td>Members</td><td>Nadeem Ahmad · Priyanshu Singh · Arslan Alam</td></tr>
   </table>
-  <div class=link>{REPO_URL}</div>
+  <div class=link><a href="{REPO_URL}">{REPO_URL}</a><br><a href="https://amaankhan.xyz/">amaankhan.xyz</a> · team leader portfolio</div>
 </section>
 
 <section>
@@ -117,10 +117,10 @@ def slides(g):
   <h2>Technologies</h2>
   <div class=cols>
     <div><h3>Pipeline</h3><p>Python 3.12 · Git worktrees and git diff · AST-based mutation and string-literal filtering · TOML records</p></div>
-    <div><h3>Execution</h3><p>Docker (python:3.12-alpine) · Harbor 0.25.0 · pytest 8.4.2 with JUnit XML · network-less validation containers</p></div>
+    <div><h3>Execution</h3><p>Docker (python:3.12-alpine) · <a href="https://www.harborframework.com/">Harbor 0.25.0</a> · pytest 8.4.2 with JUnit XML · network-less validation containers</p></div>
     <div><h3>Models</h3><p>Claude Code (Claude Opus 5.5) as the generator agent for the samples · OpenAI-compatible backend via OpenRouter for any model</p></div>
   </div>
-  <p class=note>Starting repository: pallets/click 8.5.1, commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (BSD-3-Clause).</p>
+  <p class=note>Starting repository: <a href="https://github.com/pallets/click/tree/8.5.1">pallets/click 8.5.1</a>, commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (BSD-3-Clause).</p>
 </section>
 
 <section>
@@ -145,6 +145,6 @@ def slides(g):
     <tr><th>task</th><th>axis</th><th>F2P</th><th>P2P</th><th>mutants killed</th><th>nop</th><th>oracle</th><th></th></tr>
     {rows}
   </table>
-  <p class=note>Runnable source · sample task packages · validation evidence (logs, mutation, failure cases) · docs/TECHNICAL.md · walkthrough video · {REPO_URL}</p>
+  <p class=note>Runnable source · sample task packages · validation evidence (logs, mutation, failure cases) · docs/TECHNICAL.md · walkthrough video<br>Code: <a href="{REPO_URL}">{REPO_URL}</a> · Leader portfolio: <a href="https://amaankhan.xyz/">amaankhan.xyz</a> · Report: <a href="{REPO_URL}/blob/main/evidence/REPORT.md">evidence/REPORT.md</a> · Docs: <a href="{REPO_URL}/blob/main/docs/TECHNICAL.md">docs/TECHNICAL.md</a></p>
 </section>
 """

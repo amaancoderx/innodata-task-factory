@@ -57,6 +57,7 @@ from slides_template import slides
 SLIDES = slides(globals())
 
 CSS = """
+a{color:#2563eb;text-decoration:underline}section.title a{color:#93c5fd}
 .meta{margin-top:40px;width:1080px;background:transparent;font-size:21px}.meta td{border:none;color:#e2e8f0;padding:8px 0;vertical-align:top}.meta td:first-child{color:#93c5fd;width:220px;font-weight:600}
 p.big{font-size:22px;margin-bottom:26px;line-height:1.5}
 .cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
