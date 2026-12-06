@@ -1,0 +1,20 @@
+[
+  {
+    "agent": "nop",
+    "command": "harbor run -p C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections -a nop -k 1 -o C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\nop --no-delete -y",
+    "exit_code": 0,
+    "reward": 0.0,
+    "expected": 0.0,
+    "ok": true,
+    "seconds": 78.4
+  },
+  {
+    "agent": "oracle",
+    "command": "harbor run -p C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections -a oracle -k 1 -o C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle --no-delete -y",
+    "exit_code": 0,
+    "reward": 1.0,
+    "expected": 1.0,
+    "ok": true,
+    "seconds": 67.9
+  }
+]

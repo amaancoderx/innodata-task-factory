@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "operator": "bool-or-and",
+    "file": "src/click/types.py",
+    "line": 612,
+    "before": "A value is one or more ``<number><unit>`` components from the largest",
+    "after": "A value is one and more ``<number><unit>`` components from the largest",
+    "killed": false,
+    "pytest": [
+      "29 passed in 0.85s"
+    ]
+  },
+  {
+    "id": 2,
+    "operator": "cmp-gt-boundary",
+    "file": "src/click/types.py",
+    "line": 612,
+    "before": "A value is one or more ``<number><unit>`` components from the largest",
+    "after": "A value is one or more ``<number>=<unit>`` components from the largest",
+    "killed": false,
+    "pytest": [
+      "29 passed in 0.48s"
+    ]
+  },
+  {
+    "id": 3,
+    "operator": "cmp-lt-boundary",
+    "file": "src/click/types.py",
+    "line": 612,
+    "before": "A value is one or more ``<number><unit>`` components from the largest",
+    "after": "A value is one or more ``<=number><unit>`` components from the largest",
+    "killed": false,
+    "pytest": [
+      "29 passed in 0.23s"
+    ]
+  },
+  {
+    "id": 4,
+    "operator": "bool-and-or",
+    "file": "src/click/types.py",
+    "line": 614,
+    "before": "``h``, ``m``, ``s`` and ``ms``. A bare number is a number of seconds.",
+    "after": "``h``, ``m``, ``s`` or ``ms``. A bare number is a number of seconds.",
+    "killed": false,
+    "pytest": [
+      "29 passed in 0.25s"
+    ]
+  },
+  {
+    "id": 5,
+    "operator": "negate-condition",
+    "file": "src/click/types.py",
+    "line": 634,
+    "before": "if _DURATION_SECONDS.fullmatch(text):",
+    "after": "if not (_DURATION_SECONDS.fullmatch(text)):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.17s"
+    ]
+  },
+  {
+    "id": 6,
+    "operator": "cmp-lt-boundary",
+    "file": "src/click/types.py",
+    "line": 641,
+    "before": "while pos < len(text):",
+    "after": "while pos <= len(text):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.10s"
+    ]
+  },
+  {
+    "id": 7,
+    "operator": "negate-condition",
+    "file": "src/click/types.py",
+    "line": 641,
+    "before": "while pos < len(text):",
+    "after": "while not (pos < len(text)):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.12s"
+    ]
+  },
+  {
+    "id": 8,
+    "operator": "int-plus-one",
+    "file": "src/click/types.py",
+    "line": 647,
+    "before": "rank = _DURATION_ORDER.index(match.group(2))",
+    "after": "rank = _DURATION_ORDER.index(match.group(3))",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.14s"
+    ]
+  },
+  {
+    "id": 9,
+    "operator": "cmp-le-boundary",
+    "file": "src/click/types.py",
+    "line": 649,
+    "before": "if rank <= last_rank:",
+    "after": "if rank < last_rank:",
+    "killed": true,
+    "pytest": [
+      "1 failed, 20 passed in 0.22s"
+    ]
+  },
+  {
+    "id": 10,
+    "operator": "int-plus-one",
+    "file": "src/click/types.py",
+    "line": 653,
+    "before": "total += float(match.group(1)) * _DURATION_UNITS[match.group(2)]",
+    "after": "total += float(match.group(2)) * _DURATION_UNITS[match.group(2)]",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.09s"
+    ]
+  },
+  {
+    "id": 11,
+    "operator": "bool-and-or",
+    "file": "src/click/types.py",
+    "line": 673,
+    "before": "if self.min is not None and result < self.min:",
+    "after": "if self.min is not None or result < self.min:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.12s"
+    ]
+  },
+  {
+    "id": 12,
+    "operator": "cmp-lt-boundary",
+    "file": "src/click/types.py",
+    "line": 673,
+    "before": "if self.min is not None and result < self.min:",
+    "after": "if self.min is not None and result <= self.min:",
+    "killed": true,
+    "pytest": [
+      "1 failed, 23 passed in 0.23s"
+    ]
+  },
+  {
+    "id": 13,
+    "operator": "bool-and-or",
+    "file": "src/click/types.py",
+    "line": 682,
+    "before": "if self.max is not None and result > self.max:",
+    "after": "if self.max is not None or result > self.max:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.07s"
+    ]
+  },
+  {
+    "id": 14,
+    "operator": "cmp-gt-boundary",
+    "file": "src/click/types.py",
+    "line": 682,
+    "before": "if self.max is not None and result > self.max:",
+    "after": "if self.max is not None and result >= self.max:",
+    "killed": true,
+    "pytest": [
+      "1 failed, 23 passed in 0.15s"
+    ]
+  },
+  {
+    "id": 15,
+    "operator": "return-none",
+    "file": "src/click/types.py",
+    "line": 691,
+    "before": "return result",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.07s"
+    ]
+  },
+  {
+    "id": 16,
+    "operator": "return-none",
+    "file": "src/click/types.py",
+    "line": 694,
+    "before": "return \"DURATION\"",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed, 28 passed in 0.14s"
+    ]
+  }
+]

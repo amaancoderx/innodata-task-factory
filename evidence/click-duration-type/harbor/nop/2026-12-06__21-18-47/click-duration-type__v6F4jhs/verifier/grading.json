@@ -1,0 +1,43 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 29,
+    "passed": 0,
+    "failing": [
+      "tests/test_tf_click_duration_type.py::test_above_maximum_fails",
+      "tests/test_tf_click_duration_type.py::test_bare_number_is_seconds[0-0]",
+      "tests/test_tf_click_duration_type.py::test_bare_number_is_seconds[1.5-1.5]",
+      "tests/test_tf_click_duration_type.py::test_bare_number_is_seconds[45-45]",
+      "tests/test_tf_click_duration_type.py::test_below_minimum_fails",
+      "tests/test_tf_click_duration_type.py::test_bounds_are_inclusive",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[  3m  -expected7]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[0s-expected9]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[1.5h-expected5]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[1H5M-expected6]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[1h30m-expected1]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[1w2d-expected3]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[250ms-expected4]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[2d-expected2]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[2d4h10m5s20ms-expected8]",
+      "tests/test_tf_click_duration_type.py::test_parses_unit_components[90s-expected0]",
+      "tests/test_tf_click_duration_type.py::test_public_api_and_help",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[-5s]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[1 h]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[1.h]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[10x]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[1h1h]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[30m1h]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[5ms2s]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[abc]",
+      "tests/test_tf_click_duration_type.py::test_rejects_malformed_values[h]",
+      "tests/test_tf_click_duration_type.py::test_timedelta_default_passes_through",
+      "tests/test_tf_click_duration_type.py::test_timedelta_value_still_checked_against_bounds"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "broken": [],
+    "broken_count": 0
+  }
+}

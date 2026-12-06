@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:02:40 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 41s
+Results written to 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-duration-type\harbo
+r\oracle\2026-12-06__21-23-46\result.json
+Inspect results by running `harbor view 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-duration-type\harbo
+r\oracle`
+Share results by running `harbor upload 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-duration-type\harbo
+r\oracle\2026-12-06__21-23-46`
+
+

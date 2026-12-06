@@ -1,0 +1,32 @@
+{
+  "id": "click-choice-suggestions",
+  "status": "rejected",
+  "reasons": [
+    "feature tests pass without the feature: ['tests/test_tf_click_choice_suggestions.py::test_no_close_match_keeps_the_old_message']"
+  ],
+  "patch_files": [
+    "src/click/types.py"
+  ],
+  "patch_added_lines": 26,
+  "fail_to_pass": 9,
+  "pass_to_pass": 2434,
+  "feature_passing_at_base": [
+    "tests/test_tf_click_choice_suggestions.py::test_no_close_match_keeps_the_old_message"
+  ],
+  "feature_failing_at_oracle": [],
+  "existing_broken_by_oracle": [],
+  "mutants_total": 10,
+  "mutants_killed": 9,
+  "mutation_score": 0.9,
+  "novelty": {
+    "suggest=": {
+      "base": false,
+      "upstream_main": false
+    },
+    "Possible choices": {
+      "base": false,
+      "upstream_main": false
+    }
+  },
+  "seconds": 214.0
+}

@@ -1,0 +1,57 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f78e34b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,17 +1294,33 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options with a ``help_group`` are written in a section of their own,
++        after the ``Options`` section, in order of first appearance.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            group = getattr(param, "help_group", None)
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for title, rows in groups.items():
++            with formatter.section(title):
++                formatter.write_dl(rows)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2999,6 +3015,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3070,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        #: Heading of the help section this option is listed under.
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

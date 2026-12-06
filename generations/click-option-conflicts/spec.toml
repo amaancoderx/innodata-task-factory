@@ -1,0 +1,13 @@
+id = "click-option-conflicts"
+title = "Declare options that cannot be used together"
+axis = "param-interaction"
+kind = "new-feature"
+difficulty = "medium"
+generator = "claude-code (Claude Opus 5.5), agent backend"
+novel_identifiers = ["conflicts_with", "cannot be used together"]
+tags = ["options", "parsing", "usage-errors"]
+summary = """
+Let an option declare other parameters it is mutually exclusive with, enforced symmetrically
+only when both were explicitly given on the command line or through environment variables,
+never because of defaults, and reported as a usage error before the callback runs.
+"""

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections"
+    },
+    "trial_name": "click-help-sections__vd483mZ",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\nop\\2026-12-06__22-49-21",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d002f46e-451c-41d6-ad70-14eed3b0c6ba"
+}

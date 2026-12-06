@@ -1,0 +1,13 @@
+{
+  "reward": 1.0,
+  "fail_to_pass": {
+    "total": 29,
+    "passed": 29,
+    "failing": []
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "broken": [],
+    "broken_count": 0
+  }
+}

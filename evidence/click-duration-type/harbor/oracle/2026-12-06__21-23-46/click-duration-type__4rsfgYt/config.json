@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-duration-type"
+    },
+    "trial_name": "click-duration-type__4rsfgYt",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-duration-type\\harbor\\oracle\\2026-12-06__21-23-46",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e46b9caa-15a7-4086-b04d-e6d8d915780a"
+}

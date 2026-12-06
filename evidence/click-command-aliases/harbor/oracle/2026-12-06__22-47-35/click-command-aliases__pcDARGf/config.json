@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__pcDARGf",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-command-aliases\\harbor\\oracle\\2026-12-06__22-47-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "62544493-7590-4bab-aebe-1b32b792390f"
+}

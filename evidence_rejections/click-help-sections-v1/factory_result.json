@@ -1,0 +1,28 @@
+{
+  "id": "click-help-sections",
+  "status": "rejected",
+  "reasons": [
+    "feature tests pass without the feature: ['tests/test_tf_click_help_sections.py::test_ungrouped_help_is_unchanged']"
+  ],
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "patch_added_lines": 21,
+  "fail_to_pass": 7,
+  "pass_to_pass": 2434,
+  "feature_passing_at_base": [
+    "tests/test_tf_click_help_sections.py::test_ungrouped_help_is_unchanged"
+  ],
+  "feature_failing_at_oracle": [],
+  "existing_broken_by_oracle": [],
+  "mutants_total": 3,
+  "mutants_killed": 3,
+  "mutation_score": 1.0,
+  "novelty": {
+    "help_group": {
+      "base": false,
+      "upstream_main": false
+    }
+  },
+  "seconds": 205.5
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-choice-suggestions"
+    },
+    "trial_name": "click-choice-suggestions__GuNB7kn",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-choice-suggestions\\harbor\\oracle\\2026-12-06__22-43-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d7cae494-1c27-4db0-9075-3674e71a8130"
+}

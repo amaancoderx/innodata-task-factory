@@ -1,0 +1,139 @@
+[
+  {
+    "id": "click-choice-suggestions",
+    "status": "accepted",
+    "reasons": [],
+    "patch_files": [
+      "src/click/types.py"
+    ],
+    "patch_added_lines": 26,
+    "fail_to_pass": 9,
+    "pass_to_pass": 2434,
+    "feature_passing_at_base": [],
+    "feature_failing_at_oracle": [],
+    "existing_broken_by_oracle": [],
+    "mutants_total": 10,
+    "mutants_killed": 9,
+    "mutation_score": 0.9,
+    "novelty": {
+      "suggest=": {
+        "base": false,
+        "upstream_main": false
+      },
+      "Possible choices": {
+        "base": false,
+        "upstream_main": false
+      }
+    },
+    "seconds": 81.2
+  },
+  {
+    "id": "click-command-aliases",
+    "status": "accepted",
+    "reasons": [],
+    "patch_files": [
+      "src/click/core.py"
+    ],
+    "patch_added_lines": 44,
+    "fail_to_pass": 11,
+    "pass_to_pass": 2434,
+    "feature_passing_at_base": [],
+    "feature_failing_at_oracle": [],
+    "existing_broken_by_oracle": [],
+    "mutants_total": 16,
+    "mutants_killed": 15,
+    "mutation_score": 0.938,
+    "novelty": {
+      "aliases": {
+        "base": false,
+        "upstream_main": false
+      },
+      "is already used by command": {
+        "base": false,
+        "upstream_main": false
+      }
+    },
+    "seconds": 107.8
+  },
+  {
+    "id": "click-duration-type",
+    "status": "accepted",
+    "reasons": [],
+    "patch_files": [
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "patch_added_lines": 105,
+    "fail_to_pass": 29,
+    "pass_to_pass": 2434,
+    "feature_passing_at_base": [],
+    "feature_failing_at_oracle": [],
+    "existing_broken_by_oracle": [],
+    "mutants_total": 16,
+    "mutants_killed": 15,
+    "mutation_score": 0.938,
+    "novelty": {
+      "Duration": {
+        "base": false,
+        "upstream_main": false
+      },
+      "timedelta": {
+        "base": false,
+        "upstream_main": false
+      }
+    },
+    "seconds": 135.6
+  },
+  {
+    "id": "click-help-sections",
+    "status": "accepted",
+    "reasons": [],
+    "patch_files": [
+      "src/click/core.py"
+    ],
+    "patch_added_lines": 21,
+    "fail_to_pass": 7,
+    "pass_to_pass": 2434,
+    "feature_passing_at_base": [],
+    "feature_failing_at_oracle": [],
+    "existing_broken_by_oracle": [],
+    "mutants_total": 3,
+    "mutants_killed": 3,
+    "mutation_score": 1.0,
+    "novelty": {
+      "help_group": {
+        "base": false,
+        "upstream_main": false
+      }
+    },
+    "seconds": 71.7
+  },
+  {
+    "id": "click-option-conflicts",
+    "status": "accepted",
+    "reasons": [],
+    "patch_files": [
+      "src/click/core.py"
+    ],
+    "patch_added_lines": 37,
+    "fail_to_pass": 12,
+    "pass_to_pass": 2434,
+    "feature_passing_at_base": [],
+    "feature_failing_at_oracle": [],
+    "existing_broken_by_oracle": [],
+    "mutants_total": 9,
+    "mutants_killed": 9,
+    "mutation_score": 1.0,
+    "novelty": {
+      "conflicts_with": {
+        "base": false,
+        "upstream_main": false
+      },
+      "cannot be used together": {
+        "base": false,
+        "upstream_main": false
+      }
+    },
+    "seconds": 137.4
+  }
+]

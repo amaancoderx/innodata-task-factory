@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-command-aliases"
+    },
+    "trial_name": "click-command-aliases__pWtJ575",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-command-aliases\\harbor\\nop\\2026-12-06__22-44-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "04bc9d5f-22e0-4a1e-9dfd-90465f4e7815"
+}

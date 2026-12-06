@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:02:10 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 11s
+Results written to 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\nop\2026-12-06__21-27-41\result.json
+Inspect results by running `harbor view 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\nop`
+Share results by running `harbor upload 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\nop\2026-12-06__21-27-41`
+
+

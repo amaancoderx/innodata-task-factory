@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-choice-suggestions"
+    },
+    "trial_name": "click-choice-suggestions__Y4zNeRg",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-choice-suggestions\\harbor\\nop\\2026-12-06__22-42-30",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a954b8df-505e-4536-9db5-6e48c1268768"
+}

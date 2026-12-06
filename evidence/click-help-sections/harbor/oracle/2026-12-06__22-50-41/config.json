@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__22-50-41",
+    "jobs_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-help-sections\\harbor\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-help-sections"
+        }
+    ]
+}

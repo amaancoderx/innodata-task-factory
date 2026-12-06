@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-duration-type"
+    },
+    "trial_name": "click-duration-type__v6F4jhs",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-duration-type\\harbor\\nop\\2026-12-06__21-18-47",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "bc367f3c-dcec-4c8d-9d68-e19917c2b7eb"
+}

@@ -1,0 +1,191 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+.......s...........FFFFFFFFF............................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_single_close_match_is_suggested _____________________
+
+runner = <click.testing.CliRunner object at 0x78e692a6c9b0>
+
+    def test_single_close_match_is_suggested(runner):
+        result = runner.invoke(make_cli(["red", "green", "blue"]), ["--color", "gren"])
+        assert result.exit_code == 2
+>       assert error_line(result.output) == (
+            "Error: Invalid value for '--color': 'gren' is not one of"
+            " 'red', 'green', 'blue'. Did you mean 'green'?"
+        )
+E       assert "Error: Inval...een', 'blue'." == "Error: Inval...mean 'green'?"
+E         
+E         Skipping 69 identical leading characters in diff, use -v to show
+E         - n', 'blue'. Did you mean 'green'?
+E         + n', 'blue'.
+
+tests/test_tf_click_choice_suggestions.py:24: AssertionError
+_______________ test_several_matches_are_listed_in_difflib_order _______________
+
+runner = <click.testing.CliRunner object at 0x78e699a39010>
+
+    def test_several_matches_are_listed_in_difflib_order(runner):
+        choices = ["build", "built", "guild", "quilt", "zzz"]
+        expected = get_close_matches("buld", choices, n=3, cutoff=0.6)
+        assert len(expected) >= 2
+        result = runner.invoke(make_cli(choices), ["--color", "buld"])
+        assert result.exit_code == 2
+        hint = "(Possible choices: " + ", ".join(map(repr, expected)) + ")"
+>       assert error_line(result.output).endswith(". " + hint)
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x78e692da3120>(('. ' + "(Possible choices: 'build', 'guild', 'built')"))
+E        +    where <built-in method endswith of str object at 0x78e692da3120> = "Error: Invalid value for '--color': 'buld' is not one of 'build', 'built', 'guild', 'quilt', 'zzz'.".endswith
+E        +      where "Error: Invalid value for '--color': 'buld' is not one of 'build', 'built', 'guild', 'quilt', 'zzz'." = error_line("Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'buld' is not one of 'build', 'built', 'guild', 'quilt', 'zzz'.\n")
+E        +        where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'buld' is not one of 'build', 'built', 'guild', 'quilt', 'zzz'.\n" = <Result SystemExit(2)>.output
+
+tests/test_tf_click_choice_suggestions.py:37: AssertionError
+________________________ test_at_most_three_candidates _________________________
+
+runner = <click.testing.CliRunner object at 0x78e692a4d910>
+
+    def test_at_most_three_candidates(runner):
+        choices = ["data1", "data2", "data3", "data4", "data5"]
+        result = runner.invoke(make_cli(choices), ["--color", "data"])
+        line = error_line(result.output)
+>       hint = line[line.index("(Possible choices: ") :]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests/test_tf_click_choice_suggestions.py:44: ValueError
+______________________ test_suggest_false_disables_hints _______________________
+
+runner = <click.testing.CliRunner object at 0x78e692a6e6f0>
+
+    def test_suggest_false_disables_hints(runner):
+>       result = runner.invoke(make_cli(["red", "green"], suggest=False), ["--color", "gren"])
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tf_click_choice_suggestions.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['red', 'green'], kwargs = {'suggest': False}
+
+    def make_cli(choices, **kwargs):
+        @click.command()
+>       @click.option("--color", type=click.Choice(choices, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_tf_click_choice_suggestions.py:10: TypeError
+____________________________ test_suggest_attribute ____________________________
+
+    def test_suggest_attribute():
+>       assert click.Choice(["a"]).suggest is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'suggest'
+
+tests/test_tf_click_choice_suggestions.py:57: AttributeError
+___________ test_case_insensitive_choices_compare_normalised_values ____________
+
+runner = <click.testing.CliRunner object at 0x78e692a6fd70>
+
+    def test_case_insensitive_choices_compare_normalised_values(runner):
+        result = runner.invoke(make_cli(["Red", "Green"], case_sensitive=False), ["--color", "GREN"])
+        assert result.exit_code == 2
+>       assert error_line(result.output).endswith("Did you mean 'green'?")
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x78e692a72fb0>("Did you mean 'green'?")
+E        +    where <built-in method endswith of str object at 0x78e692a72fb0> = "Error: Invalid value for '--color': 'GREN' is not one of 'red', 'green'.".endswith
+E        +      where "Error: Invalid value for '--color': 'GREN' is not one of 'red', 'green'." = error_line("Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'GREN' is not one of 'red', 'green'.\n")
+E        +        where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'GREN' is not one of 'red', 'green'.\n" = <Result SystemExit(2)>.output
+
+tests/test_tf_click_choice_suggestions.py:64: AssertionError
+__________________________ test_single_choice_wording __________________________
+
+runner = <click.testing.CliRunner object at 0x78e692a4ffb0>
+
+    def test_single_choice_wording(runner):
+        result = runner.invoke(make_cli(["green"]), ["--color", "gren"])
+>       assert error_line(result.output) == (
+            "Error: Invalid value for '--color': 'gren' is not 'green'. Did you mean 'green'?"
+        )
+E       assert "Error: Inval... not 'green'." == "Error: Inval...mean 'green'?"
+E         
+E         Skipping 47 identical leading characters in diff, use -v to show
+E         - ot 'green'. Did you mean 'green'?
+E         + ot 'green'.
+
+tests/test_tf_click_choice_suggestions.py:69: AssertionError
+______________________ test_arguments_get_suggestions_too ______________________
+
+runner = <click.testing.CliRunner object at 0x78e692a6f4a0>
+
+    def test_arguments_get_suggestions_too(runner):
+        @click.command()
+        @click.argument("env", type=click.Choice(["staging", "production"]))
+        def cli(env):
+            pass
+    
+        result = runner.invoke(cli, ["prodution"])
+        assert result.exit_code == 2
+>       assert error_line(result.output).endswith("Did you mean 'production'?")
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x78e692da32d0>("Did you mean 'production'?")
+E        +    where <built-in method endswith of str object at 0x78e692da32d0> = "Error: Invalid value for '{staging|production}': 'prodution' is not one of 'staging', 'production'.".endswith
+E        +      where "Error: Invalid value for '{staging|production}': 'prodution' is not one of 'staging', 'production'." = error_line("Usage: cli [OPTIONS] {staging|production}\nTry 'cli --help' for help.\n\nError: Invalid value for '{staging|production}': 'prodution' is not one of 'staging', 'production'.\n")
+E        +        where "Usage: cli [OPTIONS] {staging|production}\nTry 'cli --help' for help.\n\nError: Invalid value for '{staging|production}': 'prodution' is not one of 'staging', 'production'.\n" = <Result SystemExit(2)>.output
+
+tests/test_tf_click_choice_suggestions.py:82: AssertionError
+_________________________ test_message_method_directly _________________________
+
+    def test_message_method_directly():
+        choice = click.Choice(["alpha", "beta"])
+>       assert choice.get_invalid_choice_message("alpah", None) == (
+            "'alpah' is not one of 'alpha', 'beta'. Did you mean 'alpha'?"
+        )
+E       assert "'alpah' is n...pha', 'beta'." == "'alpah' is n...mean 'alpha'?"
+E         
+E         - 'alpah' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
+E         ?                                       ----------------------
+E         + 'alpah' is not one of 'alpha', 'beta'.
+
+tests/test_tf_click_choice_suggestions.py:87: AssertionError
+----------------- generated xml file: /logs/verifier/junit.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_tf_click_choice_suggestions.py::test_single_close_match_is_suggested
+FAILED tests/test_tf_click_choice_suggestions.py::test_several_matches_are_listed_in_difflib_order
+FAILED tests/test_tf_click_choice_suggestions.py::test_at_most_three_candidates
+FAILED tests/test_tf_click_choice_suggestions.py::test_suggest_false_disables_hints
+FAILED tests/test_tf_click_choice_suggestions.py::test_suggest_attribute - At...
+FAILED tests/test_tf_click_choice_suggestions.py::test_case_insensitive_choices_compare_normalised_values
+FAILED tests/test_tf_click_choice_suggestions.py::test_single_choice_wording
+FAILED tests/test_tf_click_choice_suggestions.py::test_arguments_get_suggestions_too
+FAILED tests/test_tf_click_choice_suggestions.py::test_message_method_directly
+9 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.87s

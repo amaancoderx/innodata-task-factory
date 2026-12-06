@@ -1,0 +1,18 @@
+base exit=1
+oracle exit=0
+mutant   1 bool-or-and        KILLED
+mutant   2 cmp-eq-flip        KILLED
+mutant   3 negate-condition   KILLED
+mutant   4 bool-or-and        KILLED
+mutant   5 cmp-eq-flip        KILLED
+mutant   6 in-not-in          KILLED
+mutant   7 in-not-in          KILLED
+mutant   8 return-none        KILLED
+mutant   9 return-none        KILLED
+mutant  10 in-not-in          KILLED
+mutant  11 negate-condition   KILLED
+mutant  12 return-none        KILLED
+mutant  13 negate-condition   KILLED
+mutant  14 return-none        SURVIVED
+mutant  15 negate-condition   KILLED
+mutant  16 negate-condition   KILLED

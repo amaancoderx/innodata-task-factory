@@ -1,0 +1,28 @@
+{
+  "id": "click-option-conflicts",
+  "status": "accepted",
+  "reasons": [],
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "patch_added_lines": 37,
+  "fail_to_pass": 12,
+  "pass_to_pass": 2434,
+  "feature_passing_at_base": [],
+  "feature_failing_at_oracle": [],
+  "existing_broken_by_oracle": [],
+  "mutants_total": 9,
+  "mutants_killed": 9,
+  "mutation_score": 1.0,
+  "novelty": {
+    "conflicts_with": {
+      "base": false,
+      "upstream_main": false
+    },
+    "cannot be used together": {
+      "base": false,
+      "upstream_main": false
+    }
+  },
+  "seconds": 137.4
+}

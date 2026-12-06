@@ -1,0 +1,13 @@
+id = "click-duration-type"
+title = "Add a Duration parameter type that parses human time spans"
+axis = "new-type"
+kind = "new-feature"
+difficulty = "medium"
+generator = "claude-code (Claude Opus 5.5), agent backend"
+novel_identifiers = ["Duration", "timedelta"]
+tags = ["types", "parsing", "validation"]
+summary = """
+Introduce a parameter type that turns compact time spans like 90s, 1h30m or 2d into
+datetime.timedelta objects, with optional inclusive lower and upper bounds and precise
+rejection of malformed spans such as repeated or out-of-order units.
+"""

@@ -1,0 +1,70 @@
+{
+  "axes": {
+    "click-choice-suggestions": "error-behaviour",
+    "click-command-aliases": "command-dispatch",
+    "click-duration-type": "new-type",
+    "click-help-sections": "help-rendering",
+    "click-option-conflicts": "param-interaction"
+  },
+  "kinds": {
+    "click-choice-suggestions": "behaviour-change",
+    "click-command-aliases": "new-feature",
+    "click-duration-type": "new-feature",
+    "click-help-sections": "new-feature",
+    "click-option-conflicts": "new-feature"
+  },
+  "pairs": [
+    {
+      "a": "click-choice-suggestions",
+      "b": "click-command-aliases",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-choice-suggestions",
+      "b": "click-duration-type",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-choice-suggestions",
+      "b": "click-help-sections",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-choice-suggestions",
+      "b": "click-option-conflicts",
+      "summary_jaccard": 0.02
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-duration-type",
+      "summary_jaccard": 0.023
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-help-sections",
+      "summary_jaccard": 0.043
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-option-conflicts",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-help-sections",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-option-conflicts",
+      "summary_jaccard": 0.0
+    },
+    {
+      "a": "click-help-sections",
+      "b": "click-option-conflicts",
+      "summary_jaccard": 0.039
+    }
+  ],
+  "max_pair_jaccard": 0.043,
+  "violations": []
+}

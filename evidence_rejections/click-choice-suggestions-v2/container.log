@@ -1,0 +1,12 @@
+base exit=1
+oracle exit=0
+mutant   1 const-true-false   SURVIVED
+mutant   2 const-true-false   KILLED
+mutant   3 negate-condition   KILLED
+mutant   4 return-none        KILLED
+mutant   5 int-plus-one       KILLED
+mutant   6 cmp-eq-flip        KILLED
+mutant   7 int-plus-one       KILLED
+mutant   8 negate-condition   KILLED
+mutant   9 negate-condition   KILLED
+mutant  10 return-none        KILLED

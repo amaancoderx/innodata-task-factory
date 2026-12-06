@@ -1,0 +1,13 @@
+id = "click-choice-suggestions"
+title = "Suggest the closest valid choice when a Choice value is mistyped"
+axis = "error-behaviour"
+kind = "behaviour-change"
+difficulty = "easy"
+generator = "claude-code (Claude Opus 5.5), agent backend"
+novel_identifiers = ["suggest=", "Possible choices"]
+tags = ["types", "errors", "ux"]
+summary = """
+Change the invalid-choice error so that a typo is answered with the nearest accepted spelling,
+or up to three candidates, computed on normalised values so case-insensitive choices work, with
+a switch to turn hints off for secret or very large choice sets.
+"""

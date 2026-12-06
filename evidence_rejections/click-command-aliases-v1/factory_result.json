@@ -1,0 +1,30 @@
+{
+  "id": "click-command-aliases",
+  "status": "rejected",
+  "reasons": [
+    "mutation score 0.0 < 0.8"
+  ],
+  "patch_files": [
+    "src/click/core.py"
+  ],
+  "patch_added_lines": 44,
+  "fail_to_pass": 11,
+  "pass_to_pass": 2434,
+  "feature_passing_at_base": [],
+  "feature_failing_at_oracle": [],
+  "existing_broken_by_oracle": [],
+  "mutants_total": 0,
+  "mutants_killed": 0,
+  "mutation_score": 0.0,
+  "novelty": {
+    "aliases": {
+      "base": false,
+      "upstream_main": false
+    },
+    "is already used by command": {
+      "base": false,
+      "upstream_main": false
+    }
+  },
+  "seconds": 213.5
+}

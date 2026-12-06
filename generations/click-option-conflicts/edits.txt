@@ -1,0 +1,74 @@
+<<<<<<< SEARCH src/click/core.py
+def iter_params_for_processing(
+=======
+def _check_option_conflicts(ctx: Context, params: cabc.Sequence[Parameter]) -> None:
+    """Fail if two explicitly used options were declared as conflicting.
+
+    An option is used when its value came from the command line or an
+    environment variable. Conflicts are symmetric and reported in
+    declaration order.
+    """
+    explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
+    used = [
+        param
+        for param in params
+        if isinstance(param, Option)
+        and param.name is not None
+        and ctx.get_parameter_source(param.name) in explicit
+    ]
+
+    for index, first in enumerate(used):
+        for second in used[index + 1 :]:
+            if (
+                second.name in first.conflicts_with
+                or first.name in second.conflicts_with
+            ):
+                raise UsageError(
+                    _(
+                        "Option {first!r} cannot be used together with option"
+                        " {second!r}."
+                    ).format(first=first.opts[0], second=second.opts[0]),
+                    ctx=ctx,
+                )
+
+
+def iter_params_for_processing(
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+
+=======
+        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+            _, args = param.handle_parse_result(ctx, opts, args)
+
+        if not ctx.resilient_parsing:
+            _check_option_conflicts(ctx, self.get_params(ctx))
+
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+=======
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        self.show_choices = show_choices
+        self.show_envvar = show_envvar
+=======
+        self.show_choices = show_choices
+        self.show_envvar = show_envvar
+        #: Names of parameters this option may not be used together with.
+        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())
+>>>>>>> REPLACE

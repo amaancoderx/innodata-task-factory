@@ -1,0 +1,64 @@
+<<<<<<< SEARCH src/click/core.py
+        """Writes all the options into the formatter if they exist."""
+        opts = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and not isinstance(param, Argument):
+                opts.append(rv)
+
+        if opts:
+            with formatter.section(_("Options")):
+                formatter.write_dl(opts)
+=======
+        """Writes all the options into the formatter if they exist.
+
+        Options with a ``help_group`` are written in a section of their own,
+        after the ``Options`` section, in order of first appearance.
+        """
+        opts = []
+        groups: dict[str, list[tuple[str, str]]] = {}
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is None or isinstance(param, Argument):
+                continue
+
+            group = getattr(param, "help_group", None)
+
+            if group is None:
+                opts.append(rv)
+            else:
+                groups.setdefault(group, []).append(rv)
+
+        if opts:
+            with formatter.section(_("Options")):
+                formatter.write_dl(opts)
+
+        for title, rows in groups.items():
+            with formatter.section(title):
+                formatter.write_dl(rows)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+=======
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        help_group: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        self.show_choices = show_choices
+        self.show_envvar = show_envvar
+=======
+        self.show_choices = show_choices
+        self.show_envvar = show_envvar
+        #: Heading of the help section this option is listed under.
+        self.help_group = help_group
+>>>>>>> REPLACE

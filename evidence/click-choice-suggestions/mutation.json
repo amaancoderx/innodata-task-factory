@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "operator": "const-true-false",
+    "file": "src/click/types.py",
+    "line": 378,
+    "before": "case_sensitive: bool = True,",
+    "after": "case_sensitive: bool = False,",
+    "killed": false,
+    "pytest": [
+      "9 passed in 0.25s"
+    ]
+  },
+  {
+    "id": 2,
+    "operator": "const-true-false",
+    "file": "src/click/types.py",
+    "line": 379,
+    "before": "suggest: bool = True,",
+    "after": "suggest: bool = False,",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.09s"
+    ]
+  },
+  {
+    "id": 3,
+    "operator": "negate-condition",
+    "file": "src/click/types.py",
+    "line": 498,
+    "before": "if not self.suggest:",
+    "after": "if not (not self.suggest):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.11s"
+    ]
+  },
+  {
+    "id": 4,
+    "operator": "return-none",
+    "file": "src/click/types.py",
+    "line": 499,
+    "before": "return message",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed, 3 passed in 0.14s"
+    ]
+  },
+  {
+    "id": 5,
+    "operator": "int-plus-one",
+    "file": "src/click/types.py",
+    "line": 504,
+    "before": "matches = get_close_matches(word, normalized, n=3, cutoff=0.6)",
+    "after": "matches = get_close_matches(word, normalized, n=4, cutoff=0.6)",
+    "killed": true,
+    "pytest": [
+      "1 failed, 2 passed in 0.14s"
+    ]
+  },
+  {
+    "id": 6,
+    "operator": "cmp-eq-flip",
+    "file": "src/click/types.py",
+    "line": 506,
+    "before": "if len(matches) == 1:",
+    "after": "if len(matches) != 1:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.12s"
+    ]
+  },
+  {
+    "id": 7,
+    "operator": "int-plus-one",
+    "file": "src/click/types.py",
+    "line": 506,
+    "before": "if len(matches) == 1:",
+    "after": "if len(matches) == 2:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.13s"
+    ]
+  },
+  {
+    "id": 8,
+    "operator": "negate-condition",
+    "file": "src/click/types.py",
+    "line": 506,
+    "before": "if len(matches) == 1:",
+    "after": "if not (len(matches) == 1):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.09s"
+    ]
+  },
+  {
+    "id": 9,
+    "operator": "negate-condition",
+    "file": "src/click/types.py",
+    "line": 508,
+    "before": "elif matches:",
+    "after": "elif not (matches):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 1 passed in 0.10s"
+    ]
+  },
+  {
+    "id": 10,
+    "operator": "return-none",
+    "file": "src/click/types.py",
+    "line": 513,
+    "before": "return message",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.11s"
+    ]
+  }
+]

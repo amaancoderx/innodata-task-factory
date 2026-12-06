@@ -1,0 +1,7 @@
+FAILED tests/test_tf_click_command_aliases.py::test_alias_colliding_with_command_name_is_rejected
+FAILED tests/test_tf_click_command_aliases.py::test_alias_colliding_with_another_alias_is_rejected
+FAILED tests/test_tf_click_command_aliases.py::test_replacing_a_command_under_its_own_name_is_allowed
+FAILED tests/test_tf_click_command_aliases.py::test_aliases_work_in_chained_groups
+11 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 34.94s
+reward=0.0 f2p=0/11 p2p_broken=0
+0.0

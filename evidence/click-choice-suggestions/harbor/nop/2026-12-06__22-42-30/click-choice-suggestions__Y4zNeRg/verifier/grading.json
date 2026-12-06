@@ -1,0 +1,23 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 9,
+    "passed": 0,
+    "failing": [
+      "tests/test_tf_click_choice_suggestions.py::test_arguments_get_suggestions_too",
+      "tests/test_tf_click_choice_suggestions.py::test_at_most_three_candidates",
+      "tests/test_tf_click_choice_suggestions.py::test_case_insensitive_choices_compare_normalised_values",
+      "tests/test_tf_click_choice_suggestions.py::test_message_method_directly",
+      "tests/test_tf_click_choice_suggestions.py::test_several_matches_are_listed_in_difflib_order",
+      "tests/test_tf_click_choice_suggestions.py::test_single_choice_wording",
+      "tests/test_tf_click_choice_suggestions.py::test_single_close_match_is_suggested",
+      "tests/test_tf_click_choice_suggestions.py::test_suggest_attribute",
+      "tests/test_tf_click_choice_suggestions.py::test_suggest_false_disables_hints"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "broken": [],
+    "broken_count": 0
+  }
+}

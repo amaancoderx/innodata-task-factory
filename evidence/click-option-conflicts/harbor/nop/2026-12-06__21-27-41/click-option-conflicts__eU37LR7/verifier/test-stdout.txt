@@ -1,0 +1,7 @@
+FAILED tests/test_tf_click_option_conflicts.py::test_first_conflicting_pair_is_reported
+FAILED tests/test_tf_click_option_conflicts.py::test_attribute_and_unknown_names
+FAILED tests/test_tf_click_option_conflicts.py::test_unknown_names_are_ignored
+FAILED tests/test_tf_click_option_conflicts.py::test_resilient_parsing_skips_the_check
+12 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 56.39s
+reward=0.0 f2p=0/12 p2p_broken=0
+0.0

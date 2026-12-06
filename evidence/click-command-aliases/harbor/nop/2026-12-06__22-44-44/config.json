@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__22-44-44",
+    "jobs_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-command-aliases\\harbor\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-command-aliases"
+        }
+    ]
+}

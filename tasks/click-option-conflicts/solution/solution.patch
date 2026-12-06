@@ -1,0 +1,69 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..eb058f2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -144,6 +144,37 @@ def augment_usage_errors(
+         raise
+ 
+ 
++def _check_option_conflicts(ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++    """Fail if two explicitly used options were declared as conflicting.
++
++    An option is used when its value came from the command line or an
++    environment variable. Conflicts are symmetric and reported in
++    declaration order.
++    """
++    explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++    used = [
++        param
++        for param in params
++        if isinstance(param, Option)
++        and param.name is not None
++        and ctx.get_parameter_source(param.name) in explicit
++    ]
++
++    for index, first in enumerate(used):
++        for second in used[index + 1 :]:
++            if (
++                second.name in first.conflicts_with
++                or first.name in second.conflicts_with
++            ):
++                raise UsageError(
++                    _(
++                        "Option {first!r} cannot be used together with option"
++                        " {second!r}."
++                    ).format(first=first.opts[0], second=second.opts[0]),
++                    ctx=ctx,
++                )
++
++
+ def iter_params_for_processing(
+     invocation_order: cabc.Sequence[Parameter],
+     declaration_order: cabc.Sequence[Parameter],
+@@ -1374,6 +1405,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            _check_option_conflicts(ctx, self.get_params(ctx))
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,6 +3033,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3088,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        #: Names of parameters this option may not be used together with.
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

@@ -1,0 +1,30 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:01:41 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 42s
+Results written to 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\oracle\2026-12-06__21-30-34\result.json
+Inspect results by running `harbor view 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\oracle`
+Share results by running `harbor upload 
+C:\Users\amaan\Desktop\innodata-task-factory\evidence\click-option-conflicts\ha
+rbor\oracle\2026-12-06__21-30-34`
+
+
+22:33:16 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed. Falling back to local backup.
+C:\Users\amaan\AppData\Roaming\uv\python\cpython-3.12.11-windows-x86_64-none\Lib\asyncio\events.py:88: RuntimeWarning: The executor did not finishing joining its threads within 300 seconds.
+  self._context.run(self._callback, *self._args)

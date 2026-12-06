@@ -1,0 +1,13 @@
+id = "click-command-aliases"
+title = "Give subcommands aliases that a group resolves to the canonical command"
+axis = "command-dispatch"
+kind = "new-feature"
+difficulty = "medium"
+generator = "claude-code (Claude Opus 5.5), agent backend"
+novel_identifiers = ["aliases", "is already used by command"]
+tags = ["groups", "dispatch", "help"]
+summary = """
+Allow a subcommand to be registered with alternative short names. A group dispatches an alias
+to its canonical command, reports the canonical name to the parent context, lists aliases next
+to the command in help, and refuses alias collisions at registration time.
+"""

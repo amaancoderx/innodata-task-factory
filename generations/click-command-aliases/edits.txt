@@ -1,0 +1,94 @@
+<<<<<<< SEARCH src/click/core.py
+        hidden: bool = False,
+        deprecated: bool | str = False,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+=======
+        hidden: bool = False,
+        deprecated: bool | str = False,
+        aliases: cabc.Sequence[str] | None = None,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        self.no_args_is_help = no_args_is_help
+        self.hidden = hidden
+        self.deprecated = deprecated
+
+    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+=======
+        self.no_args_is_help = no_args_is_help
+        self.hidden = hidden
+        self.deprecated = deprecated
+        #: Alternative names a :class:`Group` also resolves to this command.
+        self.aliases: tuple[str, ...] = tuple(aliases or ())
+
+    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        _check_nested_chain(self, name, cmd, register=True)
+        self.commands[name] = cmd
+=======
+        _check_nested_chain(self, name, cmd, register=True)
+
+        for alias in getattr(cmd, "aliases", ()):
+            for other_name, other in self.commands.items():
+                if other_name == name:
+                    continue
+
+                if alias == other_name or alias in getattr(other, "aliases", ()):
+                    raise ValueError(
+                        f"Alias {alias!r} of command {name!r} is already used by"
+                        f" command {other_name!r}."
+                    )
+
+        self.commands[name] = cmd
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        return self.commands.get(cmd_name)
+=======
+        cmd = self.commands.get(cmd_name)
+
+        if cmd is None:
+            for candidate in self.commands.values():
+                if cmd_name in getattr(candidate, "aliases", ()):
+                    return candidate
+
+        return cmd
+
+    def _canonical_name(self, cmd_name: str, cmd: Command) -> str:
+        """Return the name ``cmd`` is registered under if ``cmd_name`` is an
+        alias of it, otherwise ``cmd_name`` unchanged.
+        """
+        if cmd_name in self.commands:
+            return cmd_name
+
+        for name, registered in self.commands.items():
+            if registered is cmd:
+                return name
+
+        return cmd_name
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+                rows.append((subcommand, help))
+=======
+                aliases = getattr(cmd, "aliases", ())
+
+                if aliases:
+                    subcommand = f"{subcommand} ({', '.join(aliases)})"
+
+                rows.append((subcommand, help))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH src/click/core.py
+        return cmd_name if cmd else None, cmd, args[1:]
+=======
+        if cmd is not None:
+            cmd_name = self._canonical_name(cmd_name, cmd)
+
+        return cmd_name if cmd else None, cmd, args[1:]
+>>>>>>> REPLACE

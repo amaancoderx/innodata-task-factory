@@ -1,0 +1,7 @@
+FAILED tests/test_tf_click_choice_suggestions.py::test_case_insensitive_choices_compare_normalised_values
+FAILED tests/test_tf_click_choice_suggestions.py::test_single_choice_wording
+FAILED tests/test_tf_click_choice_suggestions.py::test_arguments_get_suggestions_too
+FAILED tests/test_tf_click_choice_suggestions.py::test_message_method_directly
+9 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.87s
+reward=0.0 f2p=0/9 p2p_broken=0
+0.0

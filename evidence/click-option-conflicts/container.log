@@ -1,0 +1,11 @@
+base exit=1
+oracle exit=0
+mutant   1 bool-and-or        KILLED
+mutant   2 bool-and-or        KILLED
+mutant   3 in-not-in          KILLED
+mutant   4 int-plus-one       KILLED
+mutant   5 in-not-in          KILLED
+mutant   6 bool-or-and        KILLED
+mutant   7 in-not-in          KILLED
+mutant   8 negate-condition   KILLED
+mutant   9 bool-or-and        KILLED

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\tasks\\click-option-conflicts"
+    },
+    "trial_name": "click-option-conflicts__neCCKLD",
+    "trials_dir": "C:\\Users\\amaan\\Desktop\\innodata-task-factory\\evidence\\click-option-conflicts\\harbor\\oracle\\2026-12-06__21-30-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d123244b-0c97-4f85-8b85-566e0ee78905"
+}

@@ -1,0 +1,7 @@
+FAILED tests/test_tf_click_duration_type.py::test_above_maximum_fails - Attri...
+FAILED tests/test_tf_click_duration_type.py::test_timedelta_default_passes_through
+FAILED tests/test_tf_click_duration_type.py::test_timedelta_value_still_checked_against_bounds
+FAILED tests/test_tf_click_duration_type.py::test_public_api_and_help - Attri...
+29 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 47.74s
+reward=0.0 f2p=0/29 p2p_broken=0
+0.0

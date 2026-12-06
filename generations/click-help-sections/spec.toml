@@ -1,0 +1,13 @@
+id = "click-help-sections"
+title = "Render options under named help sections"
+axis = "help-rendering"
+kind = "new-feature"
+difficulty = "medium"
+generator = "claude-code (Claude Opus 5.5), agent backend"
+novel_identifiers = ["help_group"]
+tags = ["help", "formatting", "options"]
+summary = """
+Let each option name a heading under which --help renders it. Ungrouped options keep the
+classic section, grouped ones get their own headings ordered by first appearance, empty or
+hidden-only groups vanish, and multi-command groups print commands after every heading.
+"""

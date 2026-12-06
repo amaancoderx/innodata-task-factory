@@ -1,0 +1,26 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 12,
+    "passed": 0,
+    "failing": [
+      "tests/test_tf_click_option_conflicts.py::test_attribute_and_unknown_names",
+      "tests/test_tf_click_option_conflicts.py::test_conflict_declared_on_the_later_option",
+      "tests/test_tf_click_option_conflicts.py::test_conflict_is_symmetric_and_named_in_declaration_order",
+      "tests/test_tf_click_option_conflicts.py::test_defaults_and_default_map_do_not_count",
+      "tests/test_tf_click_option_conflicts.py::test_each_option_alone_is_fine",
+      "tests/test_tf_click_option_conflicts.py::test_environment_variable_counts_as_used",
+      "tests/test_tf_click_option_conflicts.py::test_first_conflicting_pair_is_reported",
+      "tests/test_tf_click_option_conflicts.py::test_flag_used_with_false_value_still_counts",
+      "tests/test_tf_click_option_conflicts.py::test_only_declared_pairs_conflict",
+      "tests/test_tf_click_option_conflicts.py::test_resilient_parsing_skips_the_check",
+      "tests/test_tf_click_option_conflicts.py::test_unknown_names_are_ignored",
+      "tests/test_tf_click_option_conflicts.py::test_using_both_is_a_usage_error"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2434,
+    "broken": [],
+    "broken_count": 0
+  }
+}

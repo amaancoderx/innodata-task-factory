@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "operator": "bool-and-or",
+    "file": "src/click/core.py",
+    "line": 159,
+    "before": "and param.name is not None",
+    "after": "or param.name is not None",
+    "killed": true,
+    "pytest": [
+      "1 failed, 3 passed in 0.08s"
+    ]
+  },
+  {
+    "id": 2,
+    "operator": "bool-and-or",
+    "file": "src/click/core.py",
+    "line": 160,
+    "before": "and ctx.get_parameter_source(param.name) in explicit",
+    "after": "or ctx.get_parameter_source(param.name) in explicit",
+    "killed": true,
+    "pytest": [
+      "1 failed, 3 passed in 0.06s"
+    ]
+  },
+  {
+    "id": 3,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 160,
+    "before": "and ctx.get_parameter_source(param.name) in explicit",
+    "after": "and ctx.get_parameter_source(param.name) not in explicit",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.06s"
+    ]
+  },
+  {
+    "id": 4,
+    "operator": "int-plus-one",
+    "file": "src/click/core.py",
+    "line": 164,
+    "before": "for second in used[index + 1 :]:",
+    "after": "for second in used[index + 2 :]:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.08s"
+    ]
+  },
+  {
+    "id": 5,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 166,
+    "before": "second.name in first.conflicts_with",
+    "after": "second.name not in first.conflicts_with",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.07s"
+    ]
+  },
+  {
+    "id": 6,
+    "operator": "bool-or-and",
+    "file": "src/click/core.py",
+    "line": 167,
+    "before": "or first.name in second.conflicts_with",
+    "after": "and first.name in second.conflicts_with",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.07s"
+    ]
+  },
+  {
+    "id": 7,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 167,
+    "before": "or first.name in second.conflicts_with",
+    "after": "or first.name not in second.conflicts_with",
+    "killed": true,
+    "pytest": [
+      "1 failed, 2 passed in 0.11s"
+    ]
+  },
+  {
+    "id": 8,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 1408,
+    "before": "if not ctx.resilient_parsing:",
+    "after": "if not (not ctx.resilient_parsing):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.13s"
+    ]
+  },
+  {
+    "id": 9,
+    "operator": "bool-or-and",
+    "file": "src/click/core.py",
+    "line": 3092,
+    "before": "self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())",
+    "after": "self.conflicts_with: tuple[str, ...] = tuple(conflicts_with and ())",
+    "killed": true,
+    "pytest": [
+      "1 failed in 1.22s"
+    ]
+  }
+]

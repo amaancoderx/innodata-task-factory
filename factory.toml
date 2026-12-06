@@ -1,0 +1,26 @@
+# Task factory configuration: which repository, at which commit, and how to run it.
+[repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+# Release tag 8.5.1. Full 40-character hash is required by task.toml.
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+source_dir = "src/click"
+tests_dir = "tests"
+
+[runtime]
+image = "python:3.12-alpine"
+pytest_version = "8.4.2"
+
+[factory]
+tasks_dir = "tasks"
+generations_dir = "generations"
+work_dir = "work"
+# A task is rejected unless every threshold holds.
+min_feature_tests = 4
+min_mutation_score = 0.80
+max_mutants = 16
+# Variation guard: two specs may not share an axis, and their summaries must stay below this similarity.
+max_summary_jaccard = 0.35

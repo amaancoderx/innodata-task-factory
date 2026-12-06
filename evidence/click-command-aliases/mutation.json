@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "operator": "bool-or-and",
+    "file": "src/click/core.py",
+    "line": 1081,
+    "before": "self.aliases: tuple[str, ...] = tuple(aliases or ())",
+    "after": "self.aliases: tuple[str, ...] = tuple(aliases and ())",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.28s"
+    ]
+  },
+  {
+    "id": 2,
+    "operator": "cmp-eq-flip",
+    "file": "src/click/core.py",
+    "line": 1817,
+    "before": "if other_name == name:",
+    "after": "if other_name != name:",
+    "killed": true,
+    "pytest": [
+      "1 failed, 7 passed in 0.10s"
+    ]
+  },
+  {
+    "id": 3,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 1817,
+    "before": "if other_name == name:",
+    "after": "if not (other_name == name):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 7 passed in 0.25s"
+    ]
+  },
+  {
+    "id": 4,
+    "operator": "bool-or-and",
+    "file": "src/click/core.py",
+    "line": 1820,
+    "before": "if alias == other_name or alias in getattr(other, \"aliases\", ()):",
+    "after": "if alias == other_name and alias in getattr(other, \"aliases\", ()):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 7 passed in 0.15s"
+    ]
+  },
+  {
+    "id": 5,
+    "operator": "cmp-eq-flip",
+    "file": "src/click/core.py",
+    "line": 1820,
+    "before": "if alias == other_name or alias in getattr(other, \"aliases\", ()):",
+    "after": "if alias != other_name or alias in getattr(other, \"aliases\", ()):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 7 passed in 0.10s"
+    ]
+  },
+  {
+    "id": 6,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 1820,
+    "before": "if alias == other_name or alias in getattr(other, \"aliases\", ()):",
+    "after": "if alias == other_name or alias not in getattr(other, \"aliases\", ()):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 8 passed in 0.11s"
+    ]
+  },
+  {
+    "id": 7,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 1982,
+    "before": "if cmd_name in getattr(candidate, \"aliases\", ()):",
+    "after": "if cmd_name not in getattr(candidate, \"aliases\", ()):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.09s"
+    ]
+  },
+  {
+    "id": 8,
+    "operator": "return-none",
+    "file": "src/click/core.py",
+    "line": 1983,
+    "before": "return candidate",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.06s"
+    ]
+  },
+  {
+    "id": 9,
+    "operator": "return-none",
+    "file": "src/click/core.py",
+    "line": 1985,
+    "before": "return cmd",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed, 1 passed in 0.07s"
+    ]
+  },
+  {
+    "id": 10,
+    "operator": "in-not-in",
+    "file": "src/click/core.py",
+    "line": 1991,
+    "before": "if cmd_name in self.commands:",
+    "after": "if cmd_name not in self.commands:",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.08s"
+    ]
+  },
+  {
+    "id": 11,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 1991,
+    "before": "if cmd_name in self.commands:",
+    "after": "if not (cmd_name in self.commands):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.08s"
+    ]
+  },
+  {
+    "id": 12,
+    "operator": "return-none",
+    "file": "src/click/core.py",
+    "line": 1992,
+    "before": "return cmd_name",
+    "after": "return None",
+    "killed": true,
+    "pytest": [
+      "1 failed, 1 passed in 0.14s"
+    ]
+  },
+  {
+    "id": 13,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 1995,
+    "before": "if registered is cmd:",
+    "after": "if not (registered is cmd):",
+    "killed": true,
+    "pytest": [
+      "1 failed in 0.07s"
+    ]
+  },
+  {
+    "id": 14,
+    "operator": "return-none",
+    "file": "src/click/core.py",
+    "line": 1998,
+    "before": "return cmd_name",
+    "after": "return None",
+    "killed": false,
+    "pytest": [
+      "11 passed in 0.07s"
+    ]
+  },
+  {
+    "id": 15,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 2037,
+    "before": "if aliases:",
+    "after": "if not (aliases):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 5 passed in 0.08s"
+    ]
+  },
+  {
+    "id": 16,
+    "operator": "negate-condition",
+    "file": "src/click/core.py",
+    "line": 2152,
+    "before": "if cmd is not None:",
+    "after": "if not (cmd is not None):",
+    "killed": true,
+    "pytest": [
+      "1 failed, 5 passed in 0.08s"
+    ]
+  }
+]
