@@ -17,7 +17,7 @@ def slides(g):
     <tr><td>Team leader</td><td>Mohammed Amaan Khan · <a href="https://amaankhan.xyz/">amaankhan.xyz</a></td></tr>
     <tr><td>Members</td><td>Nadeem Ahmad · Priyanshu Singh · Arslan Alam</td></tr>
   </table>
-  <div class=link><a href="{REPO_URL}">{REPO_URL}</a><br><a href="https://amaankhan.xyz/">amaankhan.xyz</a> · team leader portfolio</div>
+  <div class=link><a href="{REPO_URL}">{REPO_URL}</a><br><a href="https://youtu.be/GAj8rNxpC6M">Demo video: youtu.be/GAj8rNxpC6M</a><br><a href="https://amaankhan.xyz/">amaankhan.xyz</a> · team leader portfolio</div>
 </section>
 
 <section>
@@ -145,6 +145,6 @@ def slides(g):
     <tr><th>task</th><th>axis</th><th>F2P</th><th>P2P</th><th>mutants killed</th><th>nop</th><th>oracle</th><th></th></tr>
     {rows}
   </table>
-  <p class=note>Runnable source · sample task packages · validation evidence (logs, mutation, failure cases) · docs/TECHNICAL.md · walkthrough video<br>Code: <a href="{REPO_URL}">{REPO_URL}</a> · Leader portfolio: <a href="https://amaankhan.xyz/">amaankhan.xyz</a> · Report: <a href="{REPO_URL}/blob/main/evidence/REPORT.md">evidence/REPORT.md</a> · Docs: <a href="{REPO_URL}/blob/main/docs/TECHNICAL.md">docs/TECHNICAL.md</a></p>
+  <p class=note>Runnable source · sample task packages · validation evidence (logs, mutation, failure cases) · docs/TECHNICAL.md · walkthrough video<br>Code: <a href="{REPO_URL}">{REPO_URL}</a> · Demo video: <a href="https://youtu.be/GAj8rNxpC6M">youtu.be/GAj8rNxpC6M</a> · Leader portfolio: <a href="https://amaankhan.xyz/">amaankhan.xyz</a> · Report: <a href="{REPO_URL}/blob/main/evidence/REPORT.md">evidence/REPORT.md</a> · Docs: <a href="{REPO_URL}/blob/main/docs/TECHNICAL.md">docs/TECHNICAL.md</a></p>
 </section>
 """
