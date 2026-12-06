@@ -53,114 +53,17 @@ def rows() -> str:
     return "\n".join(out)
 
 
-SLIDES = f"""
-<section class="title">
-  <div class=kicker>Innodata AI Hackathon 2026 · Track 1 · Coding Task Factory</div>
-  <h1>innodata-task-factory</h1>
-  <p class=lead>A repository at a fixed commit in, Harbor-valid feature tasks out.<br>
-  The generator only proposes text. Deterministic code decides what is valid.</p>
-  <div class=team><b>Team Code Rebels</b><br>Mohammed Amaan Khan (Leader) · Nadeem Ahmad · Priyanshu Singh · Arslan Alam</div>
-  <div class=link>{REPO_URL}</div>
-</section>
-
-<section>
-  <h2>The problem</h2>
-  <div class=cols>
-    <div><h3>Hand-made tasks do not scale</h3><p>Benchmarks for AI coding agents need many realistic
-    feature tasks. Writing each one by hand is slow, and quality varies.</p></div>
-    <div><h3>Generated tasks are easy to get wrong</h3><p>A model can write a task whose tests pass
-    without the feature, a reference solution that breaks other code, or five copies of the same
-    idea with different names.</p></div>
-    <div><h3>So validity must be proven</h3><p>Every task must start from a real green commit, fail
-    without the feature, pass with it, keep every existing test green and score 0.0 / 1.0 in Harbor.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Our approach: generator proposes, code decides</h2>
-  <div class=flow>
-    <div class=box><b>Generation record</b><br>instruction.md<br>edits.txt (SEARCH/REPLACE)<br>test_feature.py<br>spec.toml (axis, kind, new names)</div>
-    <div class=arrow>→</div>
-    <div class=box><b>Gates</b><br>variation guard<br>novelty vs base and upstream main<br>spec coverage<br>edits apply, src/ only</div>
-    <div class=arrow>→</div>
-    <div class=box><b>One offline container</b><br>base run: tests must fail<br>oracle run: all must pass<br>mutants: tests must kill them</div>
-    <div class=arrow>→</div>
-    <div class=box><b>Harbor package</b><br>F2P / P2P derived from runs<br>harbor nop = 0.0<br>harbor oracle = 1.0</div>
-  </div>
-  <p class=note>The solution patch is made by <code>git diff</code>, never written by a model. The test lists are measured, never declared.</p>
-</section>
-
-<section>
-  <h2>Results</h2>
-  <div class=kpis>
-    <div><span>{len(accepted)}/{len(summary)}</span>tasks accepted</div>
-    <div><span>{harbor_ok}/{harbor_runs}</span>Harbor runs as expected</div>
-    <div><span>{f2p_total}</span>hidden feature tests</div>
-    <div><span>{p2p:,}</span>existing tests guarded per task</div>
-    <div><span>{killed}/{mutants}</span>mutants killed</div>
-  </div>
-  <table>
-    <tr><th>task</th><th>axis</th><th>F2P</th><th>P2P</th><th>mutants killed</th><th>nop</th><th>oracle</th><th></th></tr>
-    {rows()}
-  </table>
-  <p class=note>pallets/click 8.5.1 · base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 · Harbor 0.25.0</p>
-</section>
-
-<section>
-  <h2>Variation that is enforced, not hoped for</h2>
-  <div class=cols>
-    <div><h3>One axis per task</h3><p>new type · option interaction · command dispatch ·
-    behaviour change · help rendering. The guard rejects a batch where two tasks share an axis
-    or a new identifier.</p></div>
-    <div><h3>Measured overlap</h3><p>Largest summary similarity between any two tasks:
-    <b>{variation['max_pair_jaccard']}</b> (limit 0.35). Violations: <b>{len(variation['violations'])}</b>.</p></div>
-    <div><h3>Different code paths</h3><p>types.py conversion · Command.parse_args ·
-    Group.get_command / resolve_command · Choice error messages · Command.format_options.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Why the tests can be trusted</h2>
-  <div class=cols>
-    <div><h3>Discriminating</h3><p>No hidden test may pass on the base commit. Partial solutions
-    still get partial credit (collection errors do not stop the suite).</p></div>
-    <div><h3>Mutation-tested</h3><p>Mutants on every line the reference adds: boundaries, and/or,
-    constants, negated conditions, dropped raise, return None. The gate needs ≥ 80% killed.</p></div>
-    <div><h3>Tamper-resistant</h3><p>The verifier restores the original tests from the base commit,
-    adds hidden tests only at grading time and always rewrites reward.txt.</p></div>
-  </div>
-  <p class=note>The gates caught real problems during the build. They are kept as evidence:
-  a docstring-only mutant set gave 0.75 and was rejected, then the mutation step was fixed to skip string literals.</p>
-</section>
-
-<section>
-  <h2>Implementation and repeatability</h2>
-  <div class=cols>
-    <div><h3>One command</h3><p><code>./run.sh</code>: install Harbor, build every task through the gates,
-    run the nop/oracle matrix, write <code>evidence/REPORT.md</code>.</p></div>
-    <div><h3>Hermetic starting point</h3><p>The task Dockerfile fetches the exact commit, asserts HEAD,
-    and runs the existing suite during the build. If the start is not green, there is no image.</p></div>
-    <div><h3>Model-agnostic</h3><p>Records come from a coding agent (used for these samples: Claude Code,
-    Claude Opus 5.5) or the OpenRouter backend. Both go through the same gates.</p></div>
-  </div>
-  <p class=note>Stack: Python 3.12 · Harbor 0.25 · Docker · Git · pytest 8.4 · Claude Code</p>
-</section>
-
-<section>
-  <h2>What comes next</h2>
-  <div class=cols>
-    <div><h3>Closed loop</h3><p>Feed the factory's rejection reasons back to the model automatically
-    until a record passes or is dropped.</p></div>
-    <div><h3>More repositories</h3><p>Same contract for zod (vitest) and jsoncpp (ctest): only the
-    Dockerfile template and test-ID parser change.</p></div>
-    <div><h3>Difficulty calibration</h3><p>Run reference agents on each task and keep the ones that
-    separate strong from weak agents.</p></div>
-  </div>
-  <div class=link>{REPO_URL}</div>
-</section>
-"""
+from slides_template import slides
+SLIDES = slides(globals())
 
 CSS = """
+.meta{margin-top:40px;width:1080px;background:transparent;font-size:21px}.meta td{border:none;color:#e2e8f0;padding:8px 0;vertical-align:top}.meta td:first-child{color:#93c5fd;width:220px;font-weight:600}
+p.big{font-size:22px;margin-bottom:26px;line-height:1.5}
+.cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+pre.term{background:#0b1220;color:#e2e8f0;border-radius:14px;padding:24px;font-size:16px;line-height:1.6;margin:0;font-family:Consolas,monospace}
+.pb{color:#60a5fa}.pm{color:#94a3b8}.pg{color:#4ade80}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.feat div{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #1d4f8a;border-radius:10px;padding:12px 16px}.feat b{display:block;font-size:19px;color:#0b1f3a}.feat span{font-size:15.5px;color:#475569}
+.arch{display:flex;gap:10px;align-items:stretch}.lane{flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}.lane b{color:#1d4f8a;font-size:19px}.lane span{font-size:15px;background:#eef2f7;border-radius:6px;padding:6px 9px;font-family:Consolas,monospace}
 @page { size: 1280px 720px; margin: 0 }
 * { box-sizing: border-box }
 body { margin: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0f172a }

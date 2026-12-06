@@ -1,4 +1,11 @@
 <!DOCTYPE html><html><head><meta charset=utf-8><style>
+.meta{margin-top:40px;width:1080px;background:transparent;font-size:21px}.meta td{border:none;color:#e2e8f0;padding:8px 0;vertical-align:top}.meta td:first-child{color:#93c5fd;width:220px;font-weight:600}
+p.big{font-size:22px;margin-bottom:26px;line-height:1.5}
+.cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+pre.term{background:#0b1220;color:#e2e8f0;border-radius:14px;padding:24px;font-size:16px;line-height:1.6;margin:0;font-family:Consolas,monospace}
+.pb{color:#60a5fa}.pm{color:#94a3b8}.pg{color:#4ade80}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.feat div{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #1d4f8a;border-radius:10px;padding:12px 16px}.feat b{display:block;font-size:19px;color:#0b1f3a}.feat span{font-size:15.5px;color:#475569}
+.arch{display:flex;gap:10px;align-items:stretch}.lane{flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}.lane b{color:#1d4f8a;font-size:19px}.lane span{font-size:15px;background:#eef2f7;border-radius:6px;padding:6px 9px;font-family:Consolas,monospace}
 @page { size: 1280px 720px; margin: 0 }
 * { box-sizing: border-box }
 body { margin: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0f172a }
@@ -35,48 +42,137 @@ td { padding: 7px 9px; border-top: 1px solid #e2e8f0; vertical-align: top }
 .ok { color: #15803d; font-weight: 700 } .bad { color: #b91c1c; font-weight: 700 }
 </style></head><body>
 <section class="title">
-  <div class=kicker>Innodata AI Hackathon 2026 · Track 1 · Coding Task Factory</div>
+  <div class=kicker>Innodata AI Hackathon 2026 · Idea submission</div>
   <h1>innodata-task-factory</h1>
-  <p class=lead>A repository at a fixed commit in, Harbor-valid feature tasks out.<br>
-  The generator only proposes text. Deterministic code decides what is valid.</p>
-  <div class=team><b>Team Code Rebels</b><br>Mohammed Amaan Khan (Leader) · Nadeem Ahmad · Priyanshu Singh · Arslan Alam</div>
+  <table class=meta>
+    <tr><td>Team name</td><td>Code Rebels</td></tr>
+    <tr><td>Problem statement</td><td>Track 1: Coding Task Factory. Build one reusable strategy that turns a supplied
+      repository into realistic, testable feature-development tasks for evaluating AI coding systems.</td></tr>
+    <tr><td>Team leader</td><td>Mohammed Amaan Khan</td></tr>
+    <tr><td>Members</td><td>Nadeem Ahmad · Priyanshu Singh · Arslan Alam</td></tr>
+  </table>
   <div class=link>https://github.com/amaancoderx/innodata-task-factory</div>
 </section>
 
 <section>
-  <h2>The problem</h2>
+  <h2>Brief about the idea</h2>
+  <p class=big>A factory that takes <b>pallets/click at release 8.5.1</b> and produces Harbor 0.25 task packages:
+  a requirement, a reference patch, hidden feature tests and a regression list, all proven valid.</p>
   <div class=cols>
-    <div><h3>Hand-made tasks do not scale</h3><p>Benchmarks for AI coding agents need many realistic
-    feature tasks. Writing each one by hand is slow, and quality varies.</p></div>
-    <div><h3>Generated tasks are easy to get wrong</h3><p>A model can write a task whose tests pass
-    without the feature, a reference solution that breaks other code, or five copies of the same
-    idea with different names.</p></div>
-    <div><h3>So validity must be proven</h3><p>Every task must start from a real green commit, fail
-    without the feature, pass with it, keep every existing test green and score 0.0 / 1.0 in Harbor.</p></div>
+    <div><h3>One rule</h3><p>The generator (a coding agent or any LLM) only proposes text. Deterministic code
+    decides what is valid. The patch comes from <code>git diff</code>; test lists are measured from real runs.</p></div>
+    <div><h3>Proven, not assumed</h3><p>Each task fails without the feature, passes with it, keeps all 2,434
+    existing tests green, survives mutation testing and scores 0.0 / 1.0 in Harbor.</p></div>
+    <div><h3>Delivered</h3><p>5 accepted tasks on 5 different axes, 10/10 Harbor runs as
+    expected, 68 hidden tests, 51/54 mutants killed.</p></div>
   </div>
 </section>
 
 <section>
-  <h2>Our approach: generator proposes, code decides</h2>
+  <h2>Opportunity and USP</h2>
+  <div class=cols>
+    <div><h3>How is it different?</h3><p>Most generators trust the model's own tests and solution. Ours never does:
+    the model cannot write the patch, declare the test lists, or skip a gate.</p></div>
+    <div><h3>How does it solve the problem?</h3><p>Eight automatic gates turn the usual failure modes
+    (tests that pass anyway, broken regressions, duplicate ideas, existing features) into hard rejections.</p></div>
+    <div><h3>USP</h3><p><b>Mutation-tested hidden tests</b>, an enforced variation guard, novelty checked against
+    upstream <code>main</code>, a tamper-proof verifier, and every rejection kept as evidence.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Features</h2>
+  <div class=feat>
+    <div><b>Variation guard</b><span>one axis per task, summary overlap ≤ 0.35 (measured max 0.043)</span></div>
+    <div><b>Novelty gate</b><span>new names absent at the base commit and upstream main</span></div>
+    <div><b>Spec coverage</b><span>every name the tests need appears in instruction.md</span></div>
+    <div><b>Patch by git</b><span>SEARCH/REPLACE edits on a clean worktree, src/ only</span></div>
+    <div><b>Offline container check</b><span>base must fail, oracle must pass, --network none</span></div>
+    <div><b>Derived F2P / P2P</b><span>test lists measured from real runs, SWE-bench style</span></div>
+    <div><b>Mutation testing</b><span>≥ 80% of mutants of the reference must be killed</span></div>
+    <div><b>Harbor matrix</b><span>nop = 0.0 and oracle = 1.0 for every package</span></div>
+    <div><b>Tamper-proof verifier</b><span>restores original tests, always rewrites reward.txt</span></div>
+    <div><b>Evidence by default</b><span>logs, mutants, Harbor results, REPORT.md, rejections</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Process flow</h2>
   <div class=flow>
-    <div class=box><b>Generation record</b><br>instruction.md<br>edits.txt (SEARCH/REPLACE)<br>test_feature.py<br>spec.toml (axis, kind, new names)</div>
+    <div class=box><b>1 · Record</b><br>instruction.md<br>edits.txt<br>test_feature.py<br>spec.toml</div>
     <div class=arrow>→</div>
-    <div class=box><b>Gates</b><br>variation guard<br>novelty vs base and upstream main<br>spec coverage<br>edits apply, src/ only</div>
+    <div class=box><b>2 · Gates</b><br>variation<br>novelty<br>spec coverage<br>edits apply</div>
     <div class=arrow>→</div>
-    <div class=box><b>One offline container</b><br>base run: tests must fail<br>oracle run: all must pass<br>mutants: tests must kill them</div>
+    <div class=box><b>3 · Container</b><br>base run: FAIL<br>oracle run: PASS<br>mutants: KILLED</div>
     <div class=arrow>→</div>
-    <div class=box><b>Harbor package</b><br>F2P / P2P derived from runs<br>harbor nop = 0.0<br>harbor oracle = 1.0</div>
+    <div class=box><b>4 · Package</b><br>derive F2P / P2P<br>write Harbor layout</div>
+    <div class=arrow>→</div>
+    <div class=box><b>5 · Harbor</b><br>nop = 0.0<br>oracle = 1.0<br>REPORT.md</div>
   </div>
-  <p class=note>The solution patch is made by <code>git diff</code>, never written by a model. The test lists are measured, never declared.</p>
+  <p class=note>Any failed check rejects the record with a reason; the reason can be fed back to the generator for another attempt.</p>
 </section>
 
 <section>
-  <h2>Results</h2>
+  <h2>Interface (command line and report)</h2>
+  <div class=cols2>
+    <pre class=term><span class=pb>$</span> ./run.sh
+<span class=pm>[factory]</span> repository pallets/click at cf19179e
+<span class=pm>[factory]</span> click-option-conflicts: container check
+          (base, oracle, 9 mutants)
+<span class=pm>[factory]</span> click-option-conflicts: <span class=pg>ACCEPTED</span>
+          f2p=12 p2p=2434 mutation=9/9
+<span class=pm>[factory]</span> harbor nop    reward=0.0 <span class=pg>ok</span>
+<span class=pm>[factory]</span> harbor oracle reward=1.0 <span class=pg>ok</span>
+<span class=pm>[factory]</span> wrote evidence/REPORT.md</pre>
+    <div><h3>Commands</h3><p><code>python -m factory build</code> records to packages<br>
+    <code>python -m factory harbor</code> nop / oracle matrix<br>
+    <code>python -m factory report</code> evidence/REPORT.md<br>
+    <code>python -m factory all --only &lt;task&gt;</code><br><br>
+    <h3>Outputs</h3>tasks/&lt;id&gt;/ Harbor packages · evidence/&lt;id&gt;/ logs, mutants, Harbor results ·
+    evidence_rejections/ failure cases</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <div class=arch>
+    <div class=lane><b>Generators</b><span>agent backend (Claude Code)</span><span>openrouter backend (any LLM)</span></div>
+    <div class=arrow>→</div>
+    <div class=lane><b>factory/ (Python)</b><span>records.py · variation.py</span><span>repo.py (worktrees, novelty)</span><span>mutate.py</span><span>pipeline.py · report.py</span></div>
+    <div class=arrow>→</div>
+    <div class=lane><b>Docker</b><span>tf-click image at cf19179e</span><span>check_in_container.sh</span><span>run_mutants.py</span></div>
+    <div class=arrow>→</div>
+    <div class=lane><b>Harbor 0.25</b><span>environment/Dockerfile</span><span>solution/solve.sh + patch</span><span>tests/test.sh + grade.py</span></div>
+  </div>
+  <p class=note>Grading rule (tests/grade.py): any pass_to_pass failure gives 0.0; otherwise reward = share of fail_to_pass tests passing.</p>
+</section>
+
+<section>
+  <h2>Technologies</h2>
+  <div class=cols>
+    <div><h3>Pipeline</h3><p>Python 3.12 · Git worktrees and git diff · AST-based mutation and string-literal filtering · TOML records</p></div>
+    <div><h3>Execution</h3><p>Docker (python:3.12-alpine) · Harbor 0.25.0 · pytest 8.4.2 with JUnit XML · network-less validation containers</p></div>
+    <div><h3>Models</h3><p>Claude Code (Claude Opus 5.5) as the generator agent for the samples · OpenAI-compatible backend via OpenRouter for any model</p></div>
+  </div>
+  <p class=note>Starting repository: pallets/click 8.5.1, commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (BSD-3-Clause).</p>
+</section>
+
+<section>
+  <h2>Estimated implementation cost</h2>
+  <div class=cols>
+    <div><h3>Validation: free</h3><p>Open-source stack only. One task: about 2 minutes of container checks and 2 Harbor runs of about 1 to 3 minutes on a 2-core laptop.</p></div>
+    <div><h3>Generation: small</h3><p>One record is two model calls (propose, implement). Rejections cost one extra call with the factory's reasons.</p></div>
+    <div><h3>Scales out</h3><p>Tasks are independent, so the factory parallelises per task on any Docker host or CI runner.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Results and deliverables</h2>
   <div class=kpis>
     <div><span>5/5</span>tasks accepted</div>
     <div><span>10/10</span>Harbor runs as expected</div>
     <div><span>68</span>hidden feature tests</div>
-    <div><span>2,434</span>existing tests guarded per task</div>
+    <div><span>2,434</span>regression tests per task</div>
     <div><span>51/54</span>mutants killed</div>
   </div>
   <table>
@@ -87,59 +183,6 @@ td { padding: 7px 9px; border-top: 1px solid #e2e8f0; vertical-align: top }
 <tr><td><b>click-help-sections</b><br><span class=dim><code>help_group=</code>: options under named sections in <code>--help</code></span></td><td>Help rendering</td><td class=num>7</td><td class=num>2434</td><td class=num>3/3</td><td class=num>0.0</td><td class=num>1.0</td><td class='num ok'>PASS</td></tr>
 <tr><td><b>click-option-conflicts</b><br><span class=dim><code>conflicts_with=</code>: symmetric, only for explicit values, before the callback</span></td><td>Option interaction</td><td class=num>12</td><td class=num>2434</td><td class=num>9/9</td><td class=num>0.0</td><td class=num>1.0</td><td class='num ok'>PASS</td></tr>
   </table>
-  <p class=note>pallets/click 8.5.1 · base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 · Harbor 0.25.0</p>
-</section>
-
-<section>
-  <h2>Variation that is enforced, not hoped for</h2>
-  <div class=cols>
-    <div><h3>One axis per task</h3><p>new type · option interaction · command dispatch ·
-    behaviour change · help rendering. The guard rejects a batch where two tasks share an axis
-    or a new identifier.</p></div>
-    <div><h3>Measured overlap</h3><p>Largest summary similarity between any two tasks:
-    <b>0.043</b> (limit 0.35). Violations: <b>0</b>.</p></div>
-    <div><h3>Different code paths</h3><p>types.py conversion · Command.parse_args ·
-    Group.get_command / resolve_command · Choice error messages · Command.format_options.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Why the tests can be trusted</h2>
-  <div class=cols>
-    <div><h3>Discriminating</h3><p>No hidden test may pass on the base commit. Partial solutions
-    still get partial credit (collection errors do not stop the suite).</p></div>
-    <div><h3>Mutation-tested</h3><p>Mutants on every line the reference adds: boundaries, and/or,
-    constants, negated conditions, dropped raise, return None. The gate needs ≥ 80% killed.</p></div>
-    <div><h3>Tamper-resistant</h3><p>The verifier restores the original tests from the base commit,
-    adds hidden tests only at grading time and always rewrites reward.txt.</p></div>
-  </div>
-  <p class=note>The gates caught real problems during the build. They are kept as evidence:
-  a docstring-only mutant set gave 0.75 and was rejected, then the mutation step was fixed to skip string literals.</p>
-</section>
-
-<section>
-  <h2>Implementation and repeatability</h2>
-  <div class=cols>
-    <div><h3>One command</h3><p><code>./run.sh</code>: install Harbor, build every task through the gates,
-    run the nop/oracle matrix, write <code>evidence/REPORT.md</code>.</p></div>
-    <div><h3>Hermetic starting point</h3><p>The task Dockerfile fetches the exact commit, asserts HEAD,
-    and runs the existing suite during the build. If the start is not green, there is no image.</p></div>
-    <div><h3>Model-agnostic</h3><p>Records come from a coding agent (used for these samples: Claude Code,
-    Claude Opus 5.5) or the OpenRouter backend. Both go through the same gates.</p></div>
-  </div>
-  <p class=note>Stack: Python 3.12 · Harbor 0.25 · Docker · Git · pytest 8.4 · Claude Code</p>
-</section>
-
-<section>
-  <h2>What comes next</h2>
-  <div class=cols>
-    <div><h3>Closed loop</h3><p>Feed the factory's rejection reasons back to the model automatically
-    until a record passes or is dropped.</p></div>
-    <div><h3>More repositories</h3><p>Same contract for zod (vitest) and jsoncpp (ctest): only the
-    Dockerfile template and test-ID parser change.</p></div>
-    <div><h3>Difficulty calibration</h3><p>Run reference agents on each task and keep the ones that
-    separate strong from weak agents.</p></div>
-  </div>
-  <div class=link>https://github.com/amaancoderx/innodata-task-factory</div>
+  <p class=note>Runnable source · sample task packages · validation evidence (logs, mutation, failure cases) · docs/TECHNICAL.md · walkthrough video · https://github.com/amaancoderx/innodata-task-factory</p>
 </section>
 </body></html>

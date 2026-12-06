@@ -172,7 +172,8 @@ tasks/click-option-conflicts/
 
 - [`docs/TECHNICAL.md`](docs/TECHNICAL.md): design decisions, assumptions, variation strategy, model declaration, failure cases and fixes
 - [`evidence/REPORT.md`](evidence/REPORT.md): validation report
-- [`deck/CodeRebels_TaskFactory.pdf`](deck/CodeRebels_TaskFactory.pdf): submission deck
+- [`deck/CodeRebels_TaskFactory.pdf`](deck/CodeRebels_TaskFactory.pdf): submission deck (follows the official template)
+- [`video/build_video.py`](video/build_video.py): builds the walkthrough video from real pipeline output
 
 <div align="center">
 
